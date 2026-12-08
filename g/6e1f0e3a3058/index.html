@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark"><title>Search what real people are saying, not just websites</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6fa;--ink:#11141c;--mut:#566073;--ac:#1d3bff;--ac2:#e9edff;--rule:#d6dce8;--code:#0f1219;--codeink:#e6eaf5;--warn:#fff3d1;--warnbar:#d99a00}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0f15;--ink:#eef1f8;--mut:#9aa5ba;--ac:#8ea0ff;--ac2:#1a2140;--rule:#242b3b;--code:#05070b;--codeink:#e6eaf5;--warn:#2a2210;--warnbar:#e0a800}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:44px 22px 88px}
+h1{font:800 clamp(36px,9.5vw,58px)/1.03 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;letter-spacing:-.025em;margin:0 0 30px;text-wrap:balance}
+h2{font:700 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ac);margin:0 0 14px;padding-top:12px;border-top:2px solid var(--ac);letter-spacing:.01em}
+section{margin:0 0 46px}
+section.intro{margin-bottom:40px}
+section.intro ul{list-style:none;padding:0;margin:0}
+section.intro li{font-size:18px;line-height:1.5;padding:12px 0;border-top:1px solid var(--rule)}
+section.intro li:first-child{border-top:0;padding-top:0;font-size:20px;line-height:1.45;font-weight:600}
+p{margin:.7em 0}ul{padding-left:1.1em}li{margin:.5em 0}li::marker{color:var(--ac)}
+a{color:var(--ac);text-underline-offset:3px}
+code{background:var(--ac2);border-radius:5px;padding:.1em .38em;font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;margin:0;padding:0 0 26px 52px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;font:700 16px/34px system-ui,sans-serif;text-align:center}
+.steps>li::after{content:"";position:absolute;left:16px;top:42px;bottom:8px;width:2px;background:var(--rule)}
+.steps>li:last-child::after{display:none}
+.st{padding-top:2px}
+.steps+p{margin:4px 0 0;padding:14px 16px;background:var(--ac2);border-radius:10px;font-size:17px}
+.code{position:relative;background:var(--code);border-radius:10px;margin:12px 0 0}
+.code pre{margin:0;padding:40px 16px 14px;overflow-x:auto;overflow-wrap:anywhere;font:14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--codeink);white-space:pre-wrap}
+.cp{position:absolute;top:9px;right:9px;background:#fff;color:#11141c;border:0;border-radius:7px;font:700 13px/1 system-ui,sans-serif;padding:8px 11px;cursor:pointer}
+.cp:focus-visible,.code pre:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.stats{margin:0}
+.stats>div{padding:16px 0;border-top:1px solid var(--rule)}
+.stats dt{font:600 14px/1.3 system-ui,sans-serif;color:var(--mut)}
+.stats dd{margin:2px 0 0;font:750 clamp(22px,6vw,28px)/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em}
+.stats p{margin:4px 0 0;font:15px/1.4 system-ui,sans-serif;color:var(--mut)}
+.lnks{border-top:1px solid var(--rule)}
+.lnk{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font:16px/1.3 system-ui,sans-serif}
+.lnk b{font-weight:700}.lnk span{color:var(--ac);overflow-wrap:anywhere}
+.lnk:hover span{text-decoration:underline}
+section.caution{background:var(--warn);border-left:5px solid var(--warnbar);padding:20px 20px 8px;border-radius:0 10px 10px 0}
+section.caution h2{border-top:0;padding-top:0;color:inherit}
+section.caution ul{padding-left:1.1em}
+blockquote{margin:16px 0;padding-left:16px;border-left:3px solid var(--ac);color:var(--mut)}
+footer{margin-top:56px;color:var(--mut);font:14px/1.5 system-ui,sans-serif}
+@media (max-width:480px){body{font-size:17px}main{padding-top:30px}.steps>li{padding-left:46px}}
+</style></head><body><main>
+<h1>Search what real people are saying, not just websites</h1>
+<section class="intro"><h2>In 30 seconds</h2><ul><li><strong>What it is:</strong> a free, open-source command (<code>last30days</code>) for AI assistants like Claude Code that searches about 30 places — Reddit, X, YouTube, TikTok, Hacker News, Polymarket and more — and writes one readable brief with citations.</li><li><strong>What you gain:</strong> instead of polished articles, you get what people are actually saying right now, ranked by real engagement: upvotes, likes, views, and money bet on prediction markets.</li><li><strong>The key number:</strong> 82.3k stars on GitHub (with 7.5k forks), as of December 8, 2026 — versus the project being young enough that no accuracy numbers are published at all.</li></ul></section>
+<section class=""><h2>Do this</h2><ol class="steps"><li><div class="st">Open Claude Code and add the project's marketplace.</div></li><li><div class="st">Install the plugin.</div></li><li><div class="st">Type your question — a company, a person, a comparison, or an open trend question.</div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">/plugin marketplace add mvanhorn/last30days-skill
+/plugin install last30days</pre></div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">/last30days what's exploding in AI?</pre></div></li><li><div class="st">Use another assistant? Codex, Cursor, Copilot and Gemini CLI need one command instead.</div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">npx skills add mvanhorn/last30days-skill -g</pre></div></li><li><div class="st">Save each run into a small local database so you can search your own past findings later, even offline: add the <code>--store</code> flag.</div></li></ol></section>
+<section class=""><h2>Why it works</h2><p>Regular search shows you what publications chose to publish. This tool checks the places where candid talk happens first — forum threads, posts, videos, and betting markets — all at once. Think of it as the difference between reading the newspaper and standing in the town square listening to what everyone is arguing about; the project itself puts it as &quot;Google aggregates editors, /last30days searches people.&quot; It can even read company hiring pages and patent filings to spot activity nobody has announced yet.</p></section>
+<section class=""><h2>The numbers</h2><dl class="stats"><div><dt>GitHub stars</dt><dd>82.3k</dd><p>7.5k forks (Dec 8, 2026)</p></div><div><dt>Sources searched</dt><dd>about 30 in parallel</dd><p>one platform at a time, by hand</p></div><div><dt>Latest release</dt><dd>v4.9.0, Dec 2, 2026</dd><p>v4.3.0 on Nov 16 — 10+ releases in weeks</p></div><div><dt>Published accuracy benchmarks</dt><dd>none</dd><p>&quot;number one&quot; is the project's own tagline</p></div></dl></section>
+<section class="links"><h2>Links</h2><div class="lnks"><p><a href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener noreferrer">https://github.com/mvanhorn/last30days-skill</a></p></div></section>
+<section class="caution"><h2>Good to know</h2><ul><li>&quot;Runs locally&quot; is not &quot;nothing leaves your machine.&quot; In the default rerank mode it may send your topic and search snippets to an outside service.</li><li>It scrapes platforms that fight back, so individual sources break now and then and get patched fast.</li><li>Setup needs Python 3.12+ and two small helper programs, and engagement ranking rewards what is popular, not what is correct.</li></ul></section>
+<footer>Thanks for following.</footer>
+</main>
+<script>document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.nextElementSibling.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1300)})})</script>
+</body></html>
