@@ -1,29 +1,60 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Let your AI click through websites for you</title>
+<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark"><title>Let your AI click through websites for you</title>
 <style>
-:root{--bg:#07070d;--ink:#f2f4ff;--mut:#9aa3bd;--ac:#c8ff00;--c2:#00e5ff;--card:#10121c;--line:#232842}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 10% -10%,rgba(124,58,237,.35),transparent),radial-gradient(700px 500px at 100% 20%,rgba(0,229,255,.18),transparent),var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:720px;margin:0 auto;padding:28px 20px 80px}
-.tag{display:inline-block;background:var(--ac);color:#07070d;font:700 12px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:99px}
-h1{font:800 clamp(28px,7vw,42px)/1.1 system-ui,sans-serif;letter-spacing:-.02em;margin:18px 0 10px}
-h2{font:800 22px/1.2 system-ui;margin:34px 0 10px;color:var(--ac)}
-p{margin:.6em 0;color:#dfe3f5}ul,ol{padding-left:1.3em}li{margin:.45em 0;color:#dfe3f5}li::marker{color:var(--c2);font-weight:700}
-a{color:var(--c2)}code{background:#1a1e30;border-radius:6px;padding:.12em .4em;font:.9em ui-monospace,monospace;color:#ffd166}
-.code{position:relative;background:#0b0d16;border:1px solid var(--line);border-radius:14px;margin:14px 0}
-.code pre{margin:0;padding:18px 16px;overflow:auto;white-space:pre-wrap;font:14.5px/1.55 ui-monospace,monospace;color:#e8ecff}
-.cp{position:absolute;top:8px;right:8px;background:var(--ac);color:#07070d;border:0;border-radius:8px;font:700 12px system-ui;padding:6px 12px;cursor:pointer}
-blockquote{margin:14px 0;border-left:4px solid var(--ac);padding:4px 14px;color:var(--mut)}
-.tw{overflow:auto}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;font-size:15px}th{background:#161a2b;color:var(--ac)}
-footer{margin-top:44px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+:root{color-scheme:light dark;--bg:#f4f6fa;--ink:#11141c;--mut:#566073;--ac:#1d3bff;--ac2:#e9edff;--rule:#d6dce8;--code:#0f1219;--codeink:#e6eaf5;--warn:#fff3d1;--warnbar:#d99a00}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0f15;--ink:#eef1f8;--mut:#9aa5ba;--ac:#8ea0ff;--ac2:#1a2140;--rule:#242b3b;--code:#05070b;--codeink:#e6eaf5;--warn:#2a2210;--warnbar:#e0a800}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:44px 22px 88px}
+h1{font:800 clamp(36px,9.5vw,58px)/1.03 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;letter-spacing:-.025em;margin:0 0 30px;text-wrap:balance}
+h2{font:700 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ac);margin:0 0 14px;padding-top:12px;border-top:2px solid var(--ac);letter-spacing:.01em}
+section{margin:0 0 46px}
+section.intro{margin-bottom:40px}
+section.intro ul{list-style:none;padding:0;margin:0}
+section.intro li{font-size:18px;line-height:1.5;padding:12px 0;border-top:1px solid var(--rule)}
+section.intro li:first-child{border-top:0;padding-top:0;font-size:20px;line-height:1.45;font-weight:600}
+p{margin:.7em 0}ul{padding-left:1.1em}li{margin:.5em 0}li::marker{color:var(--ac)}
+a{color:var(--ac);text-underline-offset:3px}
+code{background:var(--ac2);border-radius:5px;padding:.1em .38em;font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;margin:0;padding:0 0 26px 52px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;font:700 16px/34px system-ui,sans-serif;text-align:center}
+.steps>li::after{content:"";position:absolute;left:16px;top:42px;bottom:8px;width:2px;background:var(--rule)}
+.steps>li:last-child::after{display:none}
+.st{padding-top:2px}
+.steps+p{margin:4px 0 0;padding:14px 16px;background:var(--ac2);border-radius:10px;font-size:17px}
+.code{position:relative;background:var(--code);border-radius:10px;margin:12px 0 0}
+.code pre{margin:0;padding:40px 16px 14px;overflow-x:auto;overflow-wrap:anywhere;font:14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--codeink);white-space:pre-wrap}
+.cp{position:absolute;top:9px;right:9px;background:#fff;color:#11141c;border:0;border-radius:7px;font:700 13px/1 system-ui,sans-serif;padding:8px 11px;cursor:pointer}
+.cp:focus-visible,.code pre:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.stats{margin:0}
+.stats>div{padding:16px 0;border-top:1px solid var(--rule)}
+.stats dt{font:600 14px/1.3 system-ui,sans-serif;color:var(--mut)}
+.stats dd{margin:2px 0 0;font:750 clamp(22px,6vw,28px)/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em}
+.stats p{margin:4px 0 0;font:15px/1.4 system-ui,sans-serif;color:var(--mut)}
+.lnks{border-top:1px solid var(--rule)}
+.lnk{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font:16px/1.3 system-ui,sans-serif}
+.lnk b{font-weight:700}.lnk span{color:var(--ac);overflow-wrap:anywhere}
+.lnk:hover span{text-decoration:underline}
+section.caution{background:var(--warn);border-left:5px solid var(--warnbar);padding:20px 20px 8px;border-radius:0 10px 10px 0}
+section.caution h2{border-top:0;padding-top:0;color:inherit}
+section.caution ul{padding-left:1.1em}
+blockquote{margin:16px 0;padding-left:16px;border-left:3px solid var(--ac);color:var(--mut)}
+footer{margin-top:56px;color:var(--mut);font:14px/1.5 system-ui,sans-serif}
+@media (max-width:480px){body{font-size:17px}main{padding-top:30px}.steps>li{padding-left:46px}}
 </style></head><body><main>
-<span class="tag">BROWSER · Cheat sheet</span>
 <h1>Let your AI click through websites for you</h1>
-<h2>In 30 seconds</h2><ul><li>Browser Use is a free, open-source tool that lets an AI drive a real web browser — opening pages, clicking buttons and filling forms to finish errands for you.</li><li>You stop being the mouse and keyboard: whole multi-step website errands become one sentence, and your coding assistant can use it as a built-in tool.</li><li>About 123,000 people starred it on GitHub, and the hosted cloud browser costs $0.06 per browser-hour.</li></ul><h2>Do this</h2><ol><li>Install the free tool (it needs Python 3.11 or newer), and pin the exact version — the makers warn new releases can break things.</li></ol><div class="code"><button class="cp" type="button">Copy</button><pre>pip install 'browser-use==1.0.11'</pre></div><ol><li>Sign in to grab your credit.</li></ol><div class="code"><button class="cp" type="button">Copy</button><pre>browser-use login</pre></div><ol><li>Save this in a file and run it — it's the tool's own starter example:</li></ol><div class="code"><button class="cp" type="button">Copy</button><pre>from browser_use import Agent
+<section class="intro"><h2>In 30 seconds</h2><ul><li>Browser Use is a free, open-source tool that lets an AI drive a real web browser — opening pages, clicking buttons and filling forms to finish errands for you.</li><li>You stop being the mouse and keyboard: whole multi-step website errands become one sentence, and your coding assistant can use it as a built-in tool.</li><li>About 123,000 people starred it on GitHub, and the hosted cloud browser costs $0.06 per browser-hour.</li></ul></section>
+<section class=""><h2>Do this</h2><ol class="steps"><li><div class="st">Install the free tool (it needs Python 3.11 or newer), and pin the exact version — the makers warn new releases can break things.</div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">pip install 'browser-use==1.0.11'</pre></div></li><li><div class="st">Sign in to grab your credit.</div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">browser-use login</pre></div></li><li><div class="st">Save this in a file and run it — it's the tool's own starter example:</div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">from browser_use import Agent
 
 result = Agent('Find the number of stars of the browser-use repo').run_sync()
-print(result.final_result())</pre></div><ol><li>Prefer no coding? Set it up as a single tool for a coding assistant like Claude Code, Codex or Cursor.</li></ol><div class="code"><button class="cp" type="button">Copy</button><pre>uv tool install browser-use==1.0.11
-browser-use skill install</pre></div><ol><li>Then hand over one clear errand, for example: &quot;Find an available slot, pick a date and time, and book a driving test.&quot;</li></ol><p>New signups with Google, GitHub or Microsoft get a $1 cloud credit — about 16 browser-hours before you pay anything.</p><h2>Why it works</h2><p>A normal chatbot is like a smart friend who can only give you directions over the phone. This tool hands that friend your car keys: the AI reads the real page and sends actual clicks and typing straight to the browser, so it finishes the errand instead of describing it.</p><h2>The numbers</h2><div class="tw"><table><tr><th>What</th><th>Result</th><th>Compared with</th></tr><tr><td>GitHub stars</td><td>~123.1k (plus ~13.8k forks)</td><td>Popularity, not a test score</td></tr><tr><td>Cloud browser price</td><td>$0.06 per browser-hour</td><td>Free if you run it on your own machine</td></tr><tr><td>New signup credit</td><td>$1</td><td>Roughly 16 browser-hours free</td></tr><tr><td>License</td><td>MIT</td><td>Free to use and modify</td></tr></table></div><h2>Links</h2><ul><li>Site: <a href="https://browser-use.com" target="_blank" rel="noopener noreferrer">https://browser-use.com</a></li><li>Docs: <a href="https://docs.browser-use.com" target="_blank" rel="noopener noreferrer">https://docs.browser-use.com</a></li><li>Cloud: <a href="https://cloud.browser-use.com" target="_blank" rel="noopener noreferrer">https://cloud.browser-use.com</a></li><li>GitHub: <a href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer">https://github.com/browser-use/browser-use</a></li></ul><h2>Good to know</h2><ul><li>It sees everything you type. The makers say the secret-hiding and site-limit settings are &quot;not a sandbox&quot; — keep passwords out, and run untrusted tasks in a separate container.</li><li>Anyone who has the cloud live-view link can take over your browser.</li><li>It won't beat every CAPTCHA — the makers say no setup guarantees that.</li></ul>
+print(result.final_result())</pre></div></li><li><div class="st">Prefer no coding? Set it up as a single tool for a coding assistant like Claude Code, Codex or Cursor.</div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">uv tool install browser-use==1.0.11
+browser-use skill install</pre></div></li><li><div class="st">Then hand over one clear errand, for example: &quot;Find an available slot, pick a date and time, and book a driving test.&quot;</div></li></ol><p>New signups with Google, GitHub or Microsoft get a $1 cloud credit — about 16 browser-hours before you pay anything.</p></section>
+<section class=""><h2>Why it works</h2><p>A normal chatbot is like a smart friend who can only give you directions over the phone. This tool hands that friend your car keys: the AI reads the real page and sends actual clicks and typing straight to the browser, so it finishes the errand instead of describing it.</p></section>
+<section class=""><h2>The numbers</h2><dl class="stats"><div><dt>GitHub stars</dt><dd>~123.1k (plus ~13.8k forks)</dd><p>Popularity, not a test score</p></div><div><dt>Cloud browser price</dt><dd>$0.06 per browser-hour</dd><p>Free if you run it on your own machine</p></div><div><dt>New signup credit</dt><dd>$1</dd><p>Roughly 16 browser-hours free</p></div><div><dt>License</dt><dd>MIT</dd><p>Free to use and modify</p></div></dl></section>
+<section class="links"><h2>Links</h2><div class="lnks"><a class="lnk" href="https://browser-use.com" target="_blank" rel="noopener noreferrer"><b>Site</b><span>browser-use.com</span></a><a class="lnk" href="https://docs.browser-use.com" target="_blank" rel="noopener noreferrer"><b>Docs</b><span>docs.browser-use.com</span></a><a class="lnk" href="https://cloud.browser-use.com" target="_blank" rel="noopener noreferrer"><b>Cloud</b><span>cloud.browser-use.com</span></a><a class="lnk" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer"><b>GitHub</b><span>github.com/browser-use/browser-use</span></a></div></section>
+<section class="caution"><h2>Good to know</h2><ul><li>It sees everything you type. The makers say the secret-hiding and site-limit settings are &quot;not a sandbox&quot; — keep passwords out, and run untrusted tasks in a separate container.</li><li>Anyone who has the cloud live-view link can take over your browser.</li><li>It won't beat every CAPTCHA — the makers say no setup guarantees that.</li></ul></section>
 <footer>Thanks for following.</footer>
 </main>
-<script>document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.nextElementSibling.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)})})</script>
+<script>document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.nextElementSibling.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1300)})})</script>
 </body></html>
