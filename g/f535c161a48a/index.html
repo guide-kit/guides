@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark"><title>A fast AI coding helper, free for now — with a million-token memory</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6fa;--ink:#11141c;--mut:#566073;--ac:#1d3bff;--ac2:#e9edff;--rule:#d6dce8;--code:#0f1219;--codeink:#e6eaf5;--warn:#fff3d1;--warnbar:#d99a00}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0f15;--ink:#eef1f8;--mut:#9aa5ba;--ac:#8ea0ff;--ac2:#1a2140;--rule:#242b3b;--code:#05070b;--codeink:#e6eaf5;--warn:#2a2210;--warnbar:#e0a800}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:44px 22px 88px}
+h1{font:800 clamp(36px,9.5vw,58px)/1.03 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;letter-spacing:-.025em;margin:0 0 30px;text-wrap:balance}
+h2{font:700 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ac);margin:0 0 14px;padding-top:12px;border-top:2px solid var(--ac);letter-spacing:.01em}
+section{margin:0 0 46px}
+section.intro{margin-bottom:40px}
+section.intro ul{list-style:none;padding:0;margin:0}
+section.intro li{font-size:18px;line-height:1.5;padding:12px 0;border-top:1px solid var(--rule)}
+section.intro li:first-child{border-top:0;padding-top:0;font-size:20px;line-height:1.45;font-weight:600}
+p{margin:.7em 0}ul{padding-left:1.1em}li{margin:.5em 0}li::marker{color:var(--ac)}
+a{color:var(--ac);text-underline-offset:3px}
+code{background:var(--ac2);border-radius:5px;padding:.1em .38em;font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;margin:0;padding:0 0 26px 52px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;font:700 16px/34px system-ui,sans-serif;text-align:center}
+.steps>li::after{content:"";position:absolute;left:16px;top:42px;bottom:8px;width:2px;background:var(--rule)}
+.steps>li:last-child::after{display:none}
+.st{padding-top:2px}
+.steps+p{margin:4px 0 0;padding:14px 16px;background:var(--ac2);border-radius:10px;font-size:17px}
+.code{position:relative;background:var(--code);border-radius:10px;margin:12px 0 0}
+.code pre{margin:0;padding:40px 16px 14px;overflow-x:auto;overflow-wrap:anywhere;font:14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--codeink);white-space:pre-wrap}
+.cp{position:absolute;top:9px;right:9px;background:#fff;color:#11141c;border:0;border-radius:7px;font:700 13px/1 system-ui,sans-serif;padding:8px 11px;cursor:pointer}
+.cp:focus-visible,.code pre:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.stats{margin:0}
+.stats>div{padding:16px 0;border-top:1px solid var(--rule)}
+.stats dt{font:600 14px/1.3 system-ui,sans-serif;color:var(--mut)}
+.stats dd{margin:2px 0 0;font:750 clamp(22px,6vw,28px)/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em}
+.stats p{margin:4px 0 0;font:15px/1.4 system-ui,sans-serif;color:var(--mut)}
+.lnks{border-top:1px solid var(--rule)}
+.lnk{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font:16px/1.3 system-ui,sans-serif}
+.lnk b{font-weight:700}.lnk span{color:var(--ac);overflow-wrap:anywhere}
+.lnk:hover span{text-decoration:underline}
+section.caution{background:var(--warn);border-left:5px solid var(--warnbar);padding:20px 20px 8px;border-radius:0 10px 10px 0}
+section.caution h2{border-top:0;padding-top:0;color:inherit}
+section.caution ul{padding-left:1.1em}
+blockquote{margin:16px 0;padding-left:16px;border-left:3px solid var(--ac);color:var(--mut)}
+footer{margin-top:56px;color:var(--mut);font:14px/1.5 system-ui,sans-serif}
+@media (max-width:480px){body{font-size:17px}main{padding-top:30px}.steps>li{padding-left:46px}}
+</style></head><body><main>
+<h1>A fast AI coding helper, free for now — with a million-token memory</h1>
+<section class="intro"><h2>In 30 seconds</h2><ul><li>DeepSeek's quick coding model, <strong>V4.1 Flash</strong>, is now available inside OpenCode, a free open-source coding assistant that runs in your terminal.</li><li>You gain speed on small, repeated tasks: routine edits, typo fixes, code search — and it can read images, which the pricier Pro model cannot.</li><li>It reads up to <strong>1 million tokens</strong> at once (roughly a large chunk of a codebase), and the paid version costs <strong>$0.12 per million input tokens</strong> on OpenCode, versus $0.30 direct from DeepSeek at peak times.</li></ul></section>
+<section class=""><h2>Do this</h2><ol class="steps"><li><div class="st">Open OpenCode and run the connect command to sign in:</div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">/connect</pre></div></li><li><div class="st">Open the model picker:</div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">/models</pre></div></li><li><div class="st">Choose <strong>DeepSeek V4.1 Flash Free</strong>. It costs nothing for a limited time, and that tier keeps a no-records, no-training policy.</div></li><li><div class="st">When the free period ends, the paid option is <code>deepseek-v4.1-flash</code> at $0.12 in / $0.48 out per million tokens, or you can use your own DeepSeek key with the model name <code>deepseek-flash</code>.</div></li><li><div class="st">Save your strongest model for hard problems: let Flash handle the mechanical volume, and escalate only when a task is genuinely tricky.</div></li><li><div class="st">Full setup guide and pricing reference:</div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">https://opencode.ai/docs/zen
+https://api-docs.deepseek.com/quick_start/pricing/</pre></div></li></ol></section>
+<section class=""><h2>Why it works</h2><p>A coding assistant is not one big question — it is dozens of tiny back-and-forths, like a coworker who asks you fifty short questions to finish one job. Each question has a small waiting pause before the answer starts, and those pauses stack up. A model that starts answering quickly makes the whole job feel snappier, and at twelve cents the repeated calls cost pennies.</p></section>
+<section class=""><h2>The numbers</h2><dl class="stats"><div><dt>Context window</dt><dd>1M tokens</dd><p>—</p></div><div><dt>Max output</dt><dd>384K tokens</dd><p>—</p></div><div><dt>OpenCode paid price</dt><dd>$0.12 in / $0.48 out per 1M</dd><p>$0.30 / $1.20 direct from DeepSeek at peak</p></div><div><dt>Off-peak direct price</dt><dd>$0.15 in / $0.60 out</dd><p>Half the peak price</p></div><div><dt>Free tier</dt><dd>$0 for a limited time</dd><p>Zero-retention, no-training policy</p></div><div><dt>Concurrent requests</dt><dd>2,500 for Flash</dd><p>500 for V4 Pro</p></div></dl></section>
+<section class="links"><h2>Links</h2><div class="lnks"><a class="lnk" href="https://opencode.ai/docs/zen" target="_blank" rel="noopener noreferrer"><b>OpenCode gateway docs</b><span>opencode.ai/docs/zen</span></a><a class="lnk" href="https://api-docs.deepseek.com/" target="_blank" rel="noopener noreferrer"><b>DeepSeek API docs</b><span>api-docs.deepseek.com</span></a><a class="lnk" href="https://api-docs.deepseek.com/quick_start/pricing/" target="_blank" rel="noopener noreferrer"><b>DeepSeek pricing</b><span>api-docs.deepseek.com/quick_start/pricing/</span></a><a class="lnk" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017" target="_blank" rel="noopener noreferrer"><b>Model card (MIT license, runs locally)</b><span>huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017</span></a></div></section>
+<section class="caution"><h2>Good to know</h2><ul><li>The free tier is explicitly time-limited — any plan built on &quot;$0&quot; expires.</li><li>The &quot;under a second&quot; speed claim has no official benchmark behind it; treat it as an anecdote.</li><li>The model's parameter count is disputed (three different figures, none official), so ignore size claims you see.</li></ul></section>
+<footer>Thanks for following.</footer>
+</main>
+<script>document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.nextElementSibling.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1300)})})</script>
+</body></html>
