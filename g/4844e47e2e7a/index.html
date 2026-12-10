@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark"><title>One photo becomes a live talking avatar — steer it while it plays</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6fa;--ink:#11141c;--mut:#566073;--ac:#1d3bff;--ac2:#e9edff;--rule:#d6dce8;--code:#0f1219;--codeink:#e6eaf5;--warn:#fff3d1;--warnbar:#d99a00}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0f15;--ink:#eef1f8;--mut:#9aa5ba;--ac:#8ea0ff;--ac2:#1a2140;--rule:#242b3b;--code:#05070b;--codeink:#e6eaf5;--warn:#2a2210;--warnbar:#e0a800}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:44px 22px 88px}
+h1{font:800 clamp(36px,9.5vw,58px)/1.03 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;letter-spacing:-.025em;margin:0 0 30px;text-wrap:balance}
+h2{font:700 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ac);margin:0 0 14px;padding-top:12px;border-top:2px solid var(--ac);letter-spacing:.01em}
+section{margin:0 0 46px}
+section.intro{margin-bottom:40px}
+section.intro ul{list-style:none;padding:0;margin:0}
+section.intro li{font-size:18px;line-height:1.5;padding:12px 0;border-top:1px solid var(--rule)}
+section.intro li:first-child{border-top:0;padding-top:0;font-size:20px;line-height:1.45;font-weight:600}
+p{margin:.7em 0}ul{padding-left:1.1em}li{margin:.5em 0}li::marker{color:var(--ac)}
+a{color:var(--ac);text-underline-offset:3px}
+code{background:var(--ac2);border-radius:5px;padding:.1em .38em;font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;margin:0;padding:0 0 26px 52px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;font:700 16px/34px system-ui,sans-serif;text-align:center}
+.steps>li::after{content:"";position:absolute;left:16px;top:42px;bottom:8px;width:2px;background:var(--rule)}
+.steps>li:last-child::after{display:none}
+.st{padding-top:2px}
+.steps+p{margin:4px 0 0;padding:14px 16px;background:var(--ac2);border-radius:10px;font-size:17px}
+.code{position:relative;background:var(--code);border-radius:10px;margin:12px 0 0}
+.code pre{margin:0;padding:40px 16px 14px;overflow-x:auto;overflow-wrap:anywhere;font:14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--codeink);white-space:pre-wrap}
+.cp{position:absolute;top:9px;right:9px;background:#fff;color:#11141c;border:0;border-radius:7px;font:700 13px/1 system-ui,sans-serif;padding:8px 11px;cursor:pointer}
+.cp:focus-visible,.code pre:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.stats{margin:0}
+.stats>div{padding:16px 0;border-top:1px solid var(--rule)}
+.stats dt{font:600 14px/1.3 system-ui,sans-serif;color:var(--mut)}
+.stats dd{margin:2px 0 0;font:750 clamp(22px,6vw,28px)/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em}
+.stats p{margin:4px 0 0;font:15px/1.4 system-ui,sans-serif;color:var(--mut)}
+.lnks{border-top:1px solid var(--rule)}
+.lnk{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font:16px/1.3 system-ui,sans-serif}
+.lnk b{font-weight:700}.lnk span{color:var(--ac);overflow-wrap:anywhere}
+.lnk:hover span{text-decoration:underline}
+section.caution{background:var(--warn);border-left:5px solid var(--warnbar);padding:20px 20px 8px;border-radius:0 10px 10px 0}
+section.caution h2{border-top:0;padding-top:0;color:inherit}
+section.caution ul{padding-left:1.1em}
+blockquote{margin:16px 0;padding-left:16px;border-left:3px solid var(--ac);color:var(--mut)}
+footer{margin-top:56px;color:var(--mut);font:14px/1.5 system-ui,sans-serif}
+@media (max-width:480px){body{font-size:17px}main{padding-top:30px}.steps>li{padding-left:46px}}
+</style></head><body><main>
+<h1>One photo becomes a live talking avatar — steer it while it plays</h1>
+<section class="intro"><h2>In 30 seconds</h2><ul><li>Vidu S3, from Shengshu AI, is an AI video model that streams video in tiny half-second pieces, so a character made from one photo can talk and change while you watch.</li><li>You can change its clothes, background, or scene with a simple text message while the video keeps playing — no waiting for a new render.</li><li>It generates in ~0.5-second chunks; older video tools render the whole clip first, so nothing could be changed mid-stream.</li></ul></section>
+<section class=""><h2>Do this</h2><ol class="steps"><li><div class="st">Open the free browser demo.</div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">https://vidu.com/vidu-stream</pre></div></li><li><div class="st">Upload one photo of a person or character and let the Avatar model bring it to life.</div></li><li><div class="st">While it is talking, type an instruction like this and watch it change live:</div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">change the background to a neon city street</pre></div></li><li><div class="st">Builders can read the API docs (check pricing there before committing, it is not published).</div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">https://platform.vidu.com/vidu-stream/doc</pre></div></li><li><div class="st">To run the open weights yourself, request access here (approval required):</div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">https://huggingface.co/GensPI/Vidu-S3</pre></div></li></ol></section>
+<section class=""><h2>Why it works</h2><p>Normal video models work like printing an entire book before you may read page one. Vidu S3 prints one half-second page at a time, so you can shout changes before the next page is written — and each new piece looks back at the pieces before it, so the face and motion stay the same person.</p></section>
+<section class=""><h2>The numbers</h2><dl class="stats"><div><dt>Chunk size</dt><dd>~0.5 seconds</dd><p>Whole-clip rendering in prior tools</p></div><div><dt>Speech-driven quality (vendor's own 500-case S3-Bench)</dt><dd>4.601</dd><p>4.478 for the previous Vidu S2-Avatar</p></div><div><dt>Real-time resolution (product page)</dt><dd>768p native</dd><p>1080p/2K only via offline export</p></div><div><dt>Real-time hardware (bundled Studio)</dt><dd>8 NVIDIA GPUs, ≥32 GB each</dd><p>4 GPUs for the offline CLI</p></div></dl></section>
+<section class="links"><h2>Links</h2><div class="lnks"><a class="lnk" href="https://vidu.com/vidu-stream" target="_blank" rel="noopener noreferrer"><b>Demo</b><span>vidu.com/vidu-stream</span></a><a class="lnk" href="https://platform.vidu.com/vidu-stream/doc" target="_blank" rel="noopener noreferrer"><b>API docs</b><span>platform.vidu.com/vidu-stream/doc</span></a><a class="lnk" href="https://huggingface.co/GensPI/Vidu-S3" target="_blank" rel="noopener noreferrer"><b>Weights</b><span>huggingface.co/GensPI/Vidu-S3</span></a><a class="lnk" href="https://github.com/shengshu-ai/Vidu-S3" target="_blank" rel="noopener noreferrer"><b>Code</b><span>github.com/shengshu-ai/Vidu-S3</span></a><a class="lnk" href="https://arxiv.org/abs/2612.05429" target="_blank" rel="noopener noreferrer"><b>Technical report</b><span>arxiv.org/abs/2612.05429</span></a></div></section>
+<section class="caution"><h2>Good to know</h2><ul><li>&quot;Real time&quot; here is a claim, not a measured number: no frames-per-second or latency figure is published, and the real-time output is 768p on the official page, not 1080p.</li><li>The license is restrictive: free commercial use only under $1M yearly revenue, and using it in the EU, UK, US, or South Korea needs separate written permission.</li><li>Running the real-time setup needs roughly 8 GPUs — this is a data-center tool, not a laptop app.</li></ul></section>
+<footer>Thanks for following.</footer>
+</main>
+<script>document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.nextElementSibling.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1300)})})</script>
+</body></html>
