@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark"><title>Fine-tune a 35B AI model on your 8GB graphics card</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6fa;--ink:#11141c;--mut:#566073;--ac:#1d3bff;--ac2:#e9edff;--rule:#d6dce8;--code:#0f1219;--codeink:#e6eaf5;--warn:#fff3d1;--warnbar:#d99a00}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0f15;--ink:#eef1f8;--mut:#9aa5ba;--ac:#8ea0ff;--ac2:#1a2140;--rule:#242b3b;--code:#05070b;--codeink:#e6eaf5;--warn:#2a2210;--warnbar:#e0a800}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:44px 22px 88px}
+h1{font:800 clamp(36px,9.5vw,58px)/1.03 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;letter-spacing:-.025em;margin:0 0 30px;text-wrap:balance}
+h2{font:700 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ac);margin:0 0 14px;padding-top:12px;border-top:2px solid var(--ac);letter-spacing:.01em}
+section{margin:0 0 46px}
+section.intro{margin-bottom:40px}
+section.intro ul{list-style:none;padding:0;margin:0}
+section.intro li{font-size:18px;line-height:1.5;padding:12px 0;border-top:1px solid var(--rule)}
+section.intro li:first-child{border-top:0;padding-top:0;font-size:20px;line-height:1.45;font-weight:600}
+p{margin:.7em 0}ul{padding-left:1.1em}li{margin:.5em 0}li::marker{color:var(--ac)}
+a{color:var(--ac);text-underline-offset:3px}
+code{background:var(--ac2);border-radius:5px;padding:.1em .38em;font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;margin:0;padding:0 0 26px 52px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;font:700 16px/34px system-ui,sans-serif;text-align:center}
+.steps>li::after{content:"";position:absolute;left:16px;top:42px;bottom:8px;width:2px;background:var(--rule)}
+.steps>li:last-child::after{display:none}
+.st{padding-top:2px}
+.steps+p{margin:4px 0 0;padding:14px 16px;background:var(--ac2);border-radius:10px;font-size:17px}
+.code{position:relative;background:var(--code);border-radius:10px;margin:12px 0 0}
+.code pre{margin:0;padding:40px 16px 14px;overflow-x:auto;overflow-wrap:anywhere;font:14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--codeink);white-space:pre-wrap}
+.cp{position:absolute;top:9px;right:9px;background:#fff;color:#11141c;border:0;border-radius:7px;font:700 13px/1 system-ui,sans-serif;padding:8px 11px;cursor:pointer}
+.cp:focus-visible,.code pre:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.stats{margin:0}
+.stats>div{padding:16px 0;border-top:1px solid var(--rule)}
+.stats dt{font:600 14px/1.3 system-ui,sans-serif;color:var(--mut)}
+.stats dd{margin:2px 0 0;font:750 clamp(22px,6vw,28px)/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em}
+.stats p{margin:4px 0 0;font:15px/1.4 system-ui,sans-serif;color:var(--mut)}
+.lnks{border-top:1px solid var(--rule)}
+.lnk{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font:16px/1.3 system-ui,sans-serif}
+.lnk b{font-weight:700}.lnk span{color:var(--ac);overflow-wrap:anywhere}
+.lnk:hover span{text-decoration:underline}
+section.caution{background:var(--warn);border-left:5px solid var(--warnbar);padding:20px 20px 8px;border-radius:0 10px 10px 0}
+section.caution h2{border-top:0;padding-top:0;color:inherit}
+section.caution ul{padding-left:1.1em}
+blockquote{margin:16px 0;padding-left:16px;border-left:3px solid var(--ac);color:var(--mut)}
+footer{margin-top:56px;color:var(--mut);font:14px/1.5 system-ui,sans-serif}
+@media (max-width:480px){body{font-size:17px}main{padding-top:30px}.steps>li{padding-left:46px}}
+</style></head><body><main>
+<h1>Fine-tune a 35B AI model on your 8GB graphics card</h1>
+<section class="intro"><h2>In 30 seconds</h2><ul><li>Unsloth (Dec 11, 2026) now trains a compressed GGUF model file directly, so a 35-billion-parameter model fine-tunes on an 8GB GPU.</li><li>You gain: customize a huge open model on a normal gaming PC instead of renting a 60GB+ cloud GPU — and the same GGUF file both trains and runs.</li><li>The key number: the 4-bit GGUF route matched full-precision training almost exactly — eval loss 1.966 vs 1.965.</li></ul></section>
+<section class=""><h2>Do this</h2><ol class="steps"><li><div class="st">Open Unsloth's official GGUF-training guide and launch the free Colab T4 or Kaggle 2xT4 notebook for Qwen4-35B-A3B — nothing to install.</div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/gguf-training.md</pre></div></li><li><div class="st">Load the model with the two new options turned on:</div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">from unsloth import FastLanguageModel
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name=&quot;unsloth/Qwen4-35B-A3B-GGUF&quot;,
+    gguf_file=&quot;UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf&quot;,
+    gguf_packed=True,
+    offload_layers=&quot;auto&quot;,
+    max_seq_length=2048,
+)</pre></div></li><li><div class="st">Train your LoRA adapter, then run it locally in llama.cpp:</div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">llama-cli -m model.gguf --lora adapter.gguf</pre></div></li><li><div class="st">On your own PC, check you have the 8GB card <strong>plus at least 32GB of system RAM</strong> before starting.</div></li></ol></section>
+<section class=""><h2>Why it works</h2><p>The model stays compressed in memory the whole time, and each piece is only decoded at the moment it is used — like reading a letter from a sealed envelope page by page instead of unpacking the whole filing cabinet onto your desk. Each layer then lands in the fastest memory with room: graphics card first, then RAM, then SSD, moving ahead of the step being computed.</p></section>
+<section class=""><h2>The numbers</h2><dl class="stats"><div><dt>35B model memory (UD-Q4_K_XL)</dt><dd>8GB VRAM + ≥32GB RAM</dd><p>60GB+ in full precision</p></div><div><dt>Eval loss, Qwen3.8-27B</dt><dd>1.966</dd><p>1.965 (BF16)</p></div><div><dt>Mean loss gap (40 steps)</dt><dd>0.006</dd><p>0.005 rerun noise; 0.016 for older NF4</p></div><div><dt>Free Colab T4, 4-bit config</dt><dd>~100 s/step</dd><p>14.5 s/step for the 1-bit variant (12.4GB peak)</p></div></dl></section>
+<section class="links"><h2>Links</h2><div class="lnks"><a class="lnk" href="https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/gguf-training.md" target="_blank" rel="noopener noreferrer"><b>Guide</b><span>unsloth.ai/docs/get-started/fine-tuning-llms-guide/gguf-training.md</span></a><a class="lnk" href="https://unsloth.ai/docs/models/qwen4/train.md" target="_blank" rel="noopener noreferrer"><b>Qwen4 fine-tuning guide</b><span>unsloth.ai/docs/models/qwen4/train.md</span></a><a class="lnk" href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF" target="_blank" rel="noopener noreferrer"><b>Model file</b><span>huggingface.co/unsloth/Qwen4-35B-A3B-GGUF</span></a><a class="lnk" href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener noreferrer"><b>Open-source code</b><span>github.com/unslothai/unsloth</span></a></div></section>
+<section class="caution"><h2>Good to know</h2><ul><li>&quot;8GB GPU&quot; is not the whole story: you need 32GB of system RAM and SSD offload, and steps can be slow (~100 s/step on a free Colab T4 for the 4-bit config).</li><li>Very low-bit files (2-bit and below) lose real quality, and adapters trained on them stay locked to that exact file.</li><li>The quality numbers come from specific 40-step benchmark runs; your own data and settings will give different results.</li></ul></section>
+<footer>Thanks for following.</footer>
+</main>
+<script>document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.nextElementSibling.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1300)})})</script>
+</body></html>
