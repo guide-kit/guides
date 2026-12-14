@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark"><title>Make a 45-second AI video in one go — and it won't fall apart</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6fa;--ink:#11141c;--mut:#566073;--ac:#1d3bff;--ac2:#e9edff;--rule:#d6dce8;--code:#0f1219;--codeink:#e6eaf5;--warn:#fff3d1;--warnbar:#d99a00}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0f15;--ink:#eef1f8;--mut:#9aa5ba;--ac:#8ea0ff;--ac2:#1a2140;--rule:#242b3b;--code:#05070b;--codeink:#e6eaf5;--warn:#2a2210;--warnbar:#e0a800}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:44px 22px 88px}
+h1{font:800 clamp(36px,9.5vw,58px)/1.03 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;letter-spacing:-.025em;margin:0 0 30px;text-wrap:balance}
+h2{font:700 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ac);margin:0 0 14px;padding-top:12px;border-top:2px solid var(--ac);letter-spacing:.01em}
+section{margin:0 0 46px}
+section.intro{margin-bottom:40px}
+section.intro ul{list-style:none;padding:0;margin:0}
+section.intro li{font-size:18px;line-height:1.5;padding:12px 0;border-top:1px solid var(--rule)}
+section.intro li:first-child{border-top:0;padding-top:0;font-size:20px;line-height:1.45;font-weight:600}
+p{margin:.7em 0}ul{padding-left:1.1em}li{margin:.5em 0}li::marker{color:var(--ac)}
+a{color:var(--ac);text-underline-offset:3px}
+code{background:var(--ac2);border-radius:5px;padding:.1em .38em;font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;margin:0;padding:0 0 26px 52px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;font:700 16px/34px system-ui,sans-serif;text-align:center}
+.steps>li::after{content:"";position:absolute;left:16px;top:42px;bottom:8px;width:2px;background:var(--rule)}
+.steps>li:last-child::after{display:none}
+.st{padding-top:2px}
+.steps+p{margin:4px 0 0;padding:14px 16px;background:var(--ac2);border-radius:10px;font-size:17px}
+.code{position:relative;background:var(--code);border-radius:10px;margin:12px 0 0}
+.code pre{margin:0;padding:40px 16px 14px;overflow-x:auto;overflow-wrap:anywhere;font:14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--codeink);white-space:pre-wrap}
+.cp{position:absolute;top:9px;right:9px;background:#fff;color:#11141c;border:0;border-radius:7px;font:700 13px/1 system-ui,sans-serif;padding:8px 11px;cursor:pointer}
+.cp:focus-visible,.code pre:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.stats{margin:0}
+.stats>div{padding:16px 0;border-top:1px solid var(--rule)}
+.stats dt{font:600 14px/1.3 system-ui,sans-serif;color:var(--mut)}
+.stats dd{margin:2px 0 0;font:750 clamp(22px,6vw,28px)/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em}
+.stats p{margin:4px 0 0;font:15px/1.4 system-ui,sans-serif;color:var(--mut)}
+.lnks{border-top:1px solid var(--rule)}
+.lnk{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font:16px/1.3 system-ui,sans-serif}
+.lnk b{font-weight:700}.lnk span{color:var(--ac);overflow-wrap:anywhere}
+.lnk:hover span{text-decoration:underline}
+section.caution{background:var(--warn);border-left:5px solid var(--warnbar);padding:20px 20px 8px;border-radius:0 10px 10px 0}
+section.caution h2{border-top:0;padding-top:0;color:inherit}
+section.caution ul{padding-left:1.1em}
+blockquote{margin:16px 0;padding-left:16px;border-left:3px solid var(--ac);color:var(--mut)}
+footer{margin-top:56px;color:var(--mut);font:14px/1.5 system-ui,sans-serif}
+@media (max-width:480px){body{font-size:17px}main{padding-top:30px}.steps>li{padding-left:46px}}
+</style></head><body><main>
+<h1>Make a 45-second AI video in one go — and it won't fall apart</h1>
+<section class="intro"><h2>In 30 seconds</h2><ul><li><strong>What it is:</strong> HappyWan, Alibaba's new paid video generator, is now top or tied-top of Artificial Analysis's public video rankings — above Google's best on the editing board.</li><li><strong>What you gain:</strong> one generation gives you a whole 45-second clip with matching sound, instead of gluing short clips together and hoping the face doesn't change halfway.</li><li><strong>The key number:</strong> up to <strong>45 seconds in one pass</strong> at 1080p — typical models manage only 5–15 seconds.</li></ul></section>
+<section class=""><h2>Do this</h2><ol class="steps"><li><div class="st">Open HappyWan's page on fal in your browser (50% off until January 14, 2027).</div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">2. Type a prompt that asks for one long take, set the length to 45 seconds and the quality to 1080p. Try this:</pre></div></li><li><div class="st">Watch it back: check the character and the lighting stay the same from second 0 to 45 — that's what stitched clips could never give you.</div></li><li><div class="st">Prefer Alibaba's own service instead? The setup guide is here (model names <code>happywan</code> and the faster <code>happywan-prime</code>):</div><div class="code"><button class="cp" type="button" aria-label="Copy">Copy</button><pre tabindex="0">
+## Why it works
+Long AI videos used to be taped together from short clips, and every tape line was a spot where the face, lighting, or sound could slip — like joining strips of film by hand. HappyWan renders the whole clip in one pass, so there are no seams to fail, and the sound is made in the same pass, so picture and audio never drift apart.
+
+## The numbers
+| What | Result | Compared with |
+|---|---|---|
+| Clip length, one pass | up to 45 s | typical models: 5–15 s |
+| Video editing score | 1247 Elo, clear #1 | Google's Gemini Omni Flash 1.2: 1177 |
+| Text-to-video with audio | 1197 Elo, tied 1–2 | Kung Fu Santa Preview: 1209 |
+| Text-to-video, silent | 1195 Elo, #1 | from 4,053 human votes |
+| 1080p price | $12/min | editing: $24/min (input and output both billed) |
+
+## Links
+- Try it on fal: https://fal.ai/models/alibaba/happy-wan/text-to-video
+- Alibaba's guide: https://www.alibabacloud.com/help/en/model-studio/happywan
+- Faster variant: https://www.alibabacloud.com/help/en/model-studio/happywan-prime
+- See the live rankings: https://artificialanalysis.ai/video/leaderboard/image-to-video
+
+## Good to know
+- &quot;Sweeps all six&quot; is slightly generous: one board is a statistical tie with a research preview, Kung Fu Santa Preview, whose score is actually a touch higher.
+- It's closed — you use it through Alibaba's or fal's paid services; there's no download.
+- The rankings measure what voters prefer, not reliability: no failure rates, waiting times, or retry costs.
+</pre></div></li></ol></section>
+<footer>Thanks for following.</footer>
+</main>
+<script>document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.nextElementSibling.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1300)})})</script>
+</body></html>
